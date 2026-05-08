@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Fahres+ Bookstore | Book Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="">
+
+<div id="app">
+    <header>
+        <div class="logo" id="logoHome">
+            <img src="image/photo_2026-05-02_01-16-25.jpg" alt="Fahres+" style="height: 50px;">
+        </div>
+        <div class="header-actions">
+            <button class="icon-btn" id="langToggle" title="Change Language">
+                <i class="fas fa-globe"></i>
+            </button>
+            <button class="icon-btn" id="darkToggle" title="Toggle Dark Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </div>
+            <div class="books-count" id="booksCountDisplay">📚 0</div>
+            <div class="avatar-wrapper" id="avatarWrapper">
+                <div class="avatar-img" id="avatarDisplay"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Login View -->
+        <div id="loginView" class="view active">
+            <div class="auth-container">
+                <h2 id="authTitle">Login to Fahres+</h2>
+                <div id="authError" style="display:none; color:#e74c3c; text-align:center; margin-bottom:15px;"></div>
+                <form id="loginForm">
+                    <div class="form-group"><label id="loginIdLabel">Email or Membership Number</label><input type="text" id="loginId" placeholder="Email or Membership Number"></div>
+                    <div class="form-group"><label id="loginPassLabel">Password</label><input type="password" id="loginPassword" placeholder="Password"></div>
+                    <button type="submit" class="auth-btn" id="loginBtn">Login</button>
+                </form>
+                <form id="registerForm" style="display:none;">
+                    <div class="form-group"><label id="regNameLabel">Full Name</label><input type="text" id="regName"></div>
+                    <div class="form-group"><label id="regEmailLabel">Email</label><input type="email" id="regEmail"></div>
+                    <div class="form-group"><label id="regPassLabel">Password</label><input type="password" id="regPassword"></div>
+                    <div class="form-group"><label id="regMemLabel">Membership Number (optional)</label><input type="text" id="regMembership"></div>
+                    <button type="submit" class="auth-btn" id="registerBtn">Create Account</button>
+                </form>
+                <div class="toggle-auth" id="toggleAuth">Don't have an account? Register</div>
+            </div>
+        </div>
+
+        <!-- Store View -->
+        <div id="storeView" class="view">
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="arabic">Arabic</button>
+                <button class="filter-btn" data-filter="egyptian">Egyptian</button>
+                <button class="filter-btn" data-filter="english">English</button>
+                <button class="filter-btn" data-filter="psychology">Psychology</button>
+                <button class="filter-btn" data-filter="science">Science</button>
+                <button class="filter-btn" data-filter="novel">Novels</button>
+            </div>
+            <div class="books-grid" id="booksContainer"></div>
+        </div>
+
+        <!-- Book Detail View -->
+        <div id="bookDetailView" class="view">
+            <button class="back-btn" id="backToStoreBtn"><i class="fas fa-arrow-left"></i> Back to Store</button>
+            <div id="bookDetailContent"></div>
+        </div>
+
+        <!-- Cart View -->
+        <div id="cartView" class="view">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <div style="display: flex; gap: 10px;">
+                    <button class="back-btn" style="margin-bottom:0;" id="backToStoreFromCart"><i class="fas fa-arrow-left"></i> Back to Store</button>
+                    <button class="btn-address" style="margin-bottom:0;" id="addressFromCartBtn"><i class="fas fa-map-marker-alt"></i> Address</button>
+                </div>
+            </div>
+            <h3><i class="fas fa-shopping-bag"></i> <span id="cartBuyTitle">Books to Buy</span></h3>
+            <div id="cartItemsContainer"></div>
+            <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+
+            <h3 style="margin-top:30px;"><i class="fas fa-book"></i> <span id="borrowCheckoutTitle">Borrow Checkout</span></h3>
+            <div id="borrowCheckoutContainer"></div>
+            <button class="checkout-btn" style="background:#8e44ad;" id="completeBorrowBtn">Complete Borrowing</button>
+            <button class="small-btn" style="background:#ecf0f1; color:var(--text); margin-top:10px;" id="viewAllBorrowedBtn"><i class="fas fa-list"></i> View All Borrowed</button>
+        </div>
+
+        <!-- Borrowed Books View -->
+        <div id="borrowedBooksView" class="view">
+            <div class="cart-header">
+                <h2>My Borrowed Books</h2>
+                <button class="back-btn" style="margin-bottom:0;" id="backToStoreFromBorrowed"><i class="fas fa-arrow-left"></i> Back to Store</button>
+            </div>
+            <div id="myBorrowedItemsContainer"></div>
+        </div>
+
+        <!-- Profile View -->
+        <div id="profileView" class="view">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <h2><i class="fas fa-user-circle"></i> <span id="profileTitle">My Profile</span></h2>
+                </div>
+                <div class="profile-avatar-section">
+                    <div class="profile-avatar-preview" id="profileAvatarPreview"></div>
+                    <label class="upload-btn" id="uploadLabel">
+                        <i class="fas fa-camera"></i> <span id="changePhotoText">Change Photo</span>
+                        <input type="file" id="avatarFileInput" accept="image/*" style="display:none;">
+                    </label>
+                </div>
+                <div class="form-group"><label id="profileNameLabel">Name</label><input type="text" id="profileName"></div>
+                <div class="form-group"><label id="profileEmailLabel">Email</label><input type="email" id="profileEmail"></div>
+                <div class="form-group"><label id="profilePasswordLabel">New Password (leave blank to keep)</label><input type="password" id="profilePassword" placeholder="New password"></div>
+                <div class="form-group"><label id="profileMembershipLabel">Membership No.</label><input type="text" id="profileMembership" readonly></div>
+                <button class="save-profile-btn auth-btn" id="saveProfileBtn">Save Changes</button>
+                <button class="btn-address" id="addressFromProfileBtn" style="width:100%; margin-top:10px;"><i class="fas fa-map-marker-alt"></i> <span id="manageAddressText">Manage Address</span></button>
+                <button class="btn back-btn" style="width:100%; margin-top:15px; background:#e74c3c; color:white; border:none;" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span id="logoutText">Logout</span></button>
+                <button class="btn back-btn" style="width:100%; margin-top:10px;" id="backToStoreFromProfile"><i class="fas fa-store"></i> <span id="backToStoreText">Back to Store</span></button>
+                  <div style="text-align:center; margin-top:20px;">
+        <button id="showSampleCardsBtn" class="sample-cards-btn">
+            <i class="fas fa-palette"></i> 🎨 Sample Cards Page
+        </button>
+    </div>
+            </div>
+        </div>
+
+        <!-- Address View -->
+        <div id="addressView" class="view">
+            <div class="address-container">
+                <h2><i class="fas fa-map-marked-alt"></i> <span id="addressTitle">Delivery Address</span></h2>
+                <div class="form-group"><label id="streetLabel">Street</label><input type="text" id="addressStreet"></div>
+                <div class="form-group"><label id="cityLabel">City</label><input type="text" id="addressCity"></div>
+                <div class="form-group"><label id="phoneLabel">Phone</label><input type="tel" id="addressPhone"></div>
+                <button class="auth-btn" id="saveAddressBtn">Save Address</button>
+                <button class="btn back-btn" style="width:100%; margin-top:10px;" id="backFromAddressBtn"><i class="fas fa-arrow-left"></i> <span id="backText">Back</span></button>
+            </div>
+        </div>
+        <!-- Sample Cards View -->
+<div id="sampleCardsView" class="view">
+    <div class="cart-header">
+        <h2>🎨 Colored Cards Loop</h2>
+       
+    </div>
+    <div class="parent" id="sampleCardsGrid"></div>
+</div>
+    </main>
+
+    <footer>
+        <h3 style="text-align:center; margin-bottom:20px;"><i class="fas fa-users"></i> <span id="teamTitle">Project Team</span></h3>
+        <div class="team-grid" id="teamList">
+            <div class="team-member"><i class="fas fa-user-graduate"></i> Khaled Abdelhady Abdalla Mohammed</div>
+            <div class="team-member"><i class="fas fa-user-graduate"></i> Mohamed Ahmed Soliman</div>
+            <div class="team-member"><i class="fas fa-user-graduate"></i> Ahmed Tawfik</div>
+            <div class="team-member"><i class="fas fa-user-graduate"></i> Mennatallah Osama Megahed</div>
+            <div class="team-member"><i class="fas fa-user-graduate"></i> Bassant Yasser Ali</div>
+            <div class="team-member"><i class="fas fa-user-graduate"></i> Yasmin Ebrahim Mohamed Ahmed</div>
+        </div>
+    
+<script src="Main.js" defer></script>
+<script src="Script.js" defer></script>
+</body>
+</html>
